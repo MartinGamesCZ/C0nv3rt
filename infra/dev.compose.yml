@@ -1,0 +1,55 @@
+services:
+  traefik:
+    tty: true
+    container_name: c0nv3rt-traefik
+    image: traefik
+    command:
+      - "--api.insecure=true"
+      - "--providers.docker=true"
+      - "--entrypoints.web.address=:80"
+    ports:
+      - 80:80
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped
+    networks:
+      - c0nv3rt
+
+  backend:
+    tty: true
+    container_name: c0nv3rt-backend
+    build:
+      context: ../repos/server
+      dockerfile: ../images/server.dockerfile
+    working_dir: /app
+    command: bun run start:dev
+    networks:
+      - c0nv3rt
+    env_file:
+      - ../.env
+    volumes:
+      - ../repos/server:/app
+    restart: unless-stopped
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.backend.rule=Host(`c0nv3rt.local`) && PathPrefix(`/api`)"
+      - "traefik.http.services.backend.loadbalancer.server.port=3000"
+      - "traefik.http.routers.backend.entrypoints=web"
+
+  database:
+    container_name: c0nv3rt-database
+    image: postgres:18-bookworm
+    env_file:
+      - ../.env
+    volumes:
+      - database:/var/lib/postgresql
+    networks:
+      - c0nv3rt
+    restart: unless-stopped
+
+volumes:
+  database:
+
+networks:
+  c0nv3rt:
+    name: c0nv3rt
