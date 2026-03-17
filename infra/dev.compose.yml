@@ -54,6 +54,16 @@ services:
       - c0nv3rt
     restart: unless-stopped
 
+  media_convertor:
+    tty: true
+    container_name: c0nv3rt-media-convertor
+    build:
+      context: ../repos/media_convertor
+      dockerfile: ../../infra/images/media_convertor.dockerfile
+    networks:
+      - c0nv3rt
+    restart: unless-stopped
+
 volumes:
   database:
 
