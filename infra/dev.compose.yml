@@ -20,7 +20,7 @@ services:
     container_name: c0nv3rt-backend
     build:
       context: ../repos/server
-      dockerfile: ../images/server.dockerfile
+      dockerfile: ../../infra/images/server.dockerfile
     working_dir: /app
     command: bun run start:dev
     networks:
