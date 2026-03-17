@@ -47,6 +47,13 @@ services:
       - c0nv3rt
     restart: unless-stopped
 
+  gotenberg:
+    image: gotenberg/gotenberg:8
+    container_name: c0nv3rt-gotenberg
+    networks:
+      - c0nv3rt
+    restart: unless-stopped
+
 volumes:
   database:
 
