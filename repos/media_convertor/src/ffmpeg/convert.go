@@ -16,7 +16,7 @@ type RequestBody struct {
 }
 
 func HandleRequest(w http.ResponseWriter, r *http.Request) {
-	if err := r.ParseMultipartForm(32 << 20); err != nil {
+	if err := r.ParseMultipartForm(100 << 20); err != nil {
 		http.Error(w, "File too big", http.StatusBadRequest)
 		return
 	}

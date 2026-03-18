@@ -1,7 +1,8 @@
 import { Module } from '@nestjs/common';
+import { ConverterModule } from './routes/converter.module';
 
 @Module({
-  imports: [],
+  imports: [ConverterModule],
   controllers: [],
   providers: [],
 })
